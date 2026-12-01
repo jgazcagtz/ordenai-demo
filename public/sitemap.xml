@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ordenai.cloud/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ordenai.cloud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ordenai.cloud/en"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ordenai.cloud/fr"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ordenai.cloud/pt-br"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ordenai.cloud/de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ordenai.cloud/it"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ordenai.cloud/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ordenai.cloud/ar"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ordenai.cloud/nl"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ordenai.cloud/ko"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ordenai.cloud/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ordenai.cloud/"/>
+  </url>
+  <url><loc>https://ordenai.cloud/en</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/fr</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/pt-br</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/de</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/it</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/ja</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/ar</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/nl</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/ko</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/zh</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ordenai.cloud/privacy</loc><lastmod>2026-07-25</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ordenai.cloud/terms</loc><lastmod>2026-07-25</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ordenai.cloud/accessibility</loc><lastmod>2026-07-25</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ordenai.cloud/security</loc><lastmod>2026-07-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ordenai.cloud/status</loc><lastmod>2026-07-25</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
+</urlset>

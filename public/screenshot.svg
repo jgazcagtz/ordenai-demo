@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">OrdenAI dashboard screenshot illustration</title>
+  <desc id="desc">Illustration of the OrdenAI unified restaurant orders dashboard.</desc>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="80" y="70" width="1040" height="660" rx="28" fill="#111827"/>
+  <rect x="130" y="130" width="260" height="540" rx="18" fill="#1f2937"/>
+  <rect x="430" y="130" width="640" height="120" rx="18" fill="#fff"/>
+  <rect x="430" y="280" width="640" height="120" rx="18" fill="#fff"/>
+  <rect x="430" y="430" width="640" height="120" rx="18" fill="#fff"/>
+  <text x="170" y="190" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="800" fill="#f97316">OrdenAI</text>
+  <text x="470" y="198" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#111827">WhatsApp order</text>
+  <text x="470" y="348" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#111827">Telegram order</text>
+  <text x="470" y="498" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#111827">Web agent order</text>
+  <circle cx="1010" cy="190" r="32" fill="#22c55e"/>
+  <circle cx="1010" cy="340" r="32" fill="#0ea5e9"/>
+  <circle cx="1010" cy="490" r="32" fill="#f97316"/>
+</svg>

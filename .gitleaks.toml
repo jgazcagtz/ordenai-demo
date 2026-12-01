@@ -1,0 +1,107 @@
+title = "OrdenAI Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# These rule-specific allowlists cover reviewed historical false positives only.
+# Every entry requires the immutable commit, exact path, and semantic line shape.
+[[rules]]
+id = "generic-api-key"
+
+    [[rules.allowlists]]
+    description = "Reviewed cron authorization documentation example"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = ['''^docs/PRIVACY-OPERATIONS\.md$''']
+    regexTarget = "match"
+    regexes = ['''API\s+rate-limit\s+buckets,\s*\n\s*order/CRM/reservation''']
+
+    [[rules.allowlists]]
+    description = "Reviewed Twilio signature test fixture"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = ['''^tests/channel-order-flow\.test\.mjs$''']
+    regexTarget = "line"
+    regexes = ['''^\s*const\s+TEST_TWILIO_AUTH_TOKEN\s*=''']
+
+    [[rules.allowlists]]
+    description = "Reviewed AI log-redaction test sentinel"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = ['''^tests/ai-release-security\.test\.mjs$''']
+    regexTarget = "line"
+    regexes = ['''^\s*const\s+secret\s*=''']
+
+    [[rules.allowlists]]
+    description = "Reviewed order and inventory idempotency test identifiers"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = [
+        '''^tests/inventory-operations\.test\.mjs$''',
+        '''^tests/enterprise-order-core\.test\.mjs$''',
+    ]
+    regexTarget = "line"
+    regexes = ['''^\s*idempotencyKey\s*:''']
+
+    [[rules.allowlists]]
+    description = "Reviewed release environment validation fixtures"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = ['''^tests/release-operations\.test\.mjs$''']
+    regexTarget = "line"
+    regexes = ['''^\s*(ORDENAI_CREDENTIALS_KEY|ORDENAI_DEMO_SESSION_SECRET|CRON_SECRET)\s*:''']
+
+    [[rules.allowlists]]
+    description = "Firebase browser client configuration detected by the generic rule"
+    condition = "AND"
+    commits = [
+        "f37ebdfed58a4c68214fb6972395de222ea32d82",
+        "bdfe1dcdf480360303a773c8e74416174d53563a",
+        "3bb5ece4e85ea77480d6c90f9b976614c3b111d8",
+        "1fb9947d883135e80b30400cafa1bf071899e41d",
+        "4fc79d5c94948882c47bd148babb8d635879c496",
+    ]
+    paths = [
+        '''^src/services/firebase\.ts$''',
+        '''^src/context/AuthContext\.tsx$''',
+    ]
+    regexTarget = "line"
+    regexes = ['''^\s*apiKey\s*:''']
+
+[[rules]]
+id = "gcp-api-key"
+
+    [[rules.allowlists]]
+    description = "Firebase browser client configuration in the legacy service module"
+    condition = "AND"
+    commits = [
+        "f37ebdfed58a4c68214fb6972395de222ea32d82",
+        "bdfe1dcdf480360303a773c8e74416174d53563a",
+        "3bb5ece4e85ea77480d6c90f9b976614c3b111d8",
+        "4fc79d5c94948882c47bd148babb8d635879c496",
+    ]
+    paths = ['''^src/services/firebase\.ts$''']
+    regexTarget = "line"
+    regexes = ['''^\s*apiKey\s*:''']
+
+    [[rules.allowlists]]
+    description = "Firebase browser client configuration in the legacy auth context"
+    condition = "AND"
+    commits = [
+        "bdfe1dcdf480360303a773c8e74416174d53563a",
+        "1fb9947d883135e80b30400cafa1bf071899e41d",
+    ]
+    paths = ['''^src/context/AuthContext\.tsx$''']
+    regexTarget = "line"
+    regexes = ['''^\s*apiKey\s*:''']
+
+[[rules]]
+id = "private-key"
+
+    [[rules.allowlists]]
+    description = "Reviewed Firebase Admin private-key validation fixture"
+    condition = "AND"
+    commits = ["afc7380712dfb3eb48cdc84a75e4df064b8b2b28"]
+    paths = ['''^tests/release-operations\.test\.mjs$''']
+    regexTarget = "line"
+    regexes = ['''^\s*['"]-----BEGIN PRIVATE KEY-----''']

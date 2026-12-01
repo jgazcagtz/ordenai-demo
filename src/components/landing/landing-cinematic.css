@@ -1,0 +1,259 @@
+/* ============================================
+   LANDING CINEMATIC — procedural scene visuals
+   Scoping: unique scene-/orb- prefixes, landing-only.
+   ============================================ */
+
+/* ---------- BrandOrb orbit motion ---------- */
+@keyframes orb-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orb-satellite-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orb-satellite-spin-rev {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orb-orbit {
+  animation: orb-ring-spin 52s linear infinite;
+}
+
+.orb-satellite {
+  animation: orb-satellite-spin 22s linear infinite;
+}
+
+.orb-satellite-inner {
+  animation: orb-satellite-spin-rev 22s linear infinite;
+}
+
+/* ---------- Persistent product frame ---------- */
+.scene-frame {
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.scene-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.scene-chrome-title {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.scene-chrome-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--success-color, #059669);
+}
+
+.scene-chrome-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--success-500, #22c55e);
+}
+
+.scene-chrome-dots {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 0.3rem;
+}
+
+.scene-chrome-dots i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--border-color);
+}
+
+/* ---------- Morphing stage ---------- */
+.scene-stage {
+  position: relative;
+  height: 300px;
+}
+
+.scene-stage--static {
+  height: 250px;
+}
+
+@media (max-width: 640px) {
+  .scene-stage {
+    height: 260px;
+  }
+}
+
+.scene-body {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene-bubble-bot {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* ---------- Catalog world ---------- */
+.scene-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.scene-tile-thumb {
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: var(--accent-gradient);
+  opacity: 0.9;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.scene-tile-name {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.scene-tile-price {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Operations world ---------- */
+.scene-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  font-size: 0.65rem;
+}
+
+.scene-row-id {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.scene-row-table {
+  color: var(--text-secondary);
+}
+
+.scene-row-bar {
+  flex: 1;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.5), transparent);
+}
+
+.scene-row-total {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scene-row-check {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.scene-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex: 1;
+  min-height: 64px;
+  padding: 0.6rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.scene-bar {
+  flex: 1;
+  height: 100%;
+  transform-origin: bottom;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: linear-gradient(180deg, #10b981, #059669);
+}
+
+/* ---------- Pipeline meter ---------- */
+.scene-meter {
+  padding: 0.8rem 0.9rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.scene-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.scene-meter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  max-width: 32%;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scene-meter-step {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}

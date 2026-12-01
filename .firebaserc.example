@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "preview": "replace-with-preview-firebase-project-id",
+    "production": "replace-with-production-firebase-project-id"
+  }
+}

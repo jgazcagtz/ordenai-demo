@@ -1,0 +1,4 @@
+# Reviewed first-party Zentix public embed capability, intentionally published
+# in the historical browser widget. This exception covers only the exact
+# historical fingerprint; external endpoint controls are verified separately.
+4fc79d5c94948882c47bd148babb8d635879c496:legacy/index.html:generic-api-key:114

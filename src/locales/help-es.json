@@ -1,0 +1,283 @@
+{
+    "tutorials": [
+        {
+            "id": "ordenai-launch-overview",
+            "title": "Que hace OrdenAI por tu negocio",
+            "description": "Entiende como un agente de pedidos con IA ayuda a restaurantes, cafes, bares, panaderias, food trucks, cocinas fantasma y kioscos a tomar pedidos desde un enlace publico o codigo QR.",
+            "category": "Lanzamiento",
+            "steps": [
+                "OrdenAI convierte tu menu en una experiencia publica de pedidos con IA que los clientes pueden abrir en telefono, tablet, kiosco o pantalla grande",
+                "Los clientes pueden ver el menu, hacer preguntas, agregar productos al carrito y enviar un pedido sin ayuda tecnica",
+                "El agente puede complementar menus impresos, letreros de mesa, anuncios en ventana, pantallas de mostrador o recomendaciones del personal",
+                "Los duenos pueden actualizar el menu y la configuracion del agente desde el panel sin reconstruir una pagina web",
+                "En temporadas con muchos turistas, el soporte multilingue ayuda a los visitantes a pedir en un idioma que entienden"
+            ]
+        },
+        {
+            "id": "create-agent-launch",
+            "title": "Crear y publicar tu agente de pedidos",
+            "description": "Sigue la lista de lanzamiento desde la configuracion hasta compartirlo con clientes.",
+            "category": "Lanzamiento",
+            "steps": [
+                "Abre Crear Agente o Configuracion del Agente desde el panel del dueno",
+                "Confirma el nombre del restaurante, mensaje de bienvenida, tipos de pedido, pagos y WhatsApp",
+                "Agrega al menos un producto disponible para que los clientes puedan hacer un pedido real",
+                "Elige idioma principal, idiomas adicionales, moneda y modo kiosco",
+                "Usa los controles de vista previa para probar telefono, tablet, iPad, kiosco y escritorio",
+                "Haz clic en Publicar cuando el agente este listo",
+                "Usa el enlace publico y el codigo QR generado como la experiencia principal para tus clientes"
+            ]
+        },
+        {
+            "id": "language-setup",
+            "title": "Atiende clientes en varios idiomas",
+            "description": "Elige idiomas para clientes locales, turistas y visitantes extranjeros.",
+            "category": "Idiomas",
+            "steps": [
+                "Abre Configuracion del Agente y busca la seccion de idiomas y lanzamiento",
+                "Define el idioma principal que los clientes deben ver primero",
+                "Activa los idiomas que tus clientes usan con mas frecuencia, como espanol, ingles, frances, portugues, aleman, italiano, japones, arabe, neerlandes, coreano o chino",
+                "Activa la deteccion automatica si quieres que el agente use el idioma del navegador del cliente cuando sea posible",
+                "Usa nombres y descripciones localizadas cuando tengas traducciones del menu",
+                "Si un producto no tiene texto traducido, OrdenAI muestra de forma segura el texto original del menu",
+                "Prueba el agente publico con el selector de idioma antes de compartir el codigo QR"
+            ]
+        },
+        {
+            "id": "share-link-qr",
+            "title": "Comparte tu enlace publico y codigo QR",
+            "description": "Usa el kit de compartir para llegar a clientes en linea y dentro de tu local.",
+            "category": "Compartir",
+            "steps": [
+                "Publica el agente para crear un enlace estable del menu publico",
+                "Copia el enlace y agregalo a Instagram, Google Business Profile, WhatsApp, tu sitio web y recibos digitales",
+                "Descarga el QR como PNG o SVG para posters, letreros de mesa, calcomanias, menus y anuncios de mostrador",
+                "Imprime el poster integrado cuando necesites una opcion rapida para tu local",
+                "Coloca codigos QR donde los clientes deciden que pedir: entradas, mesas, mostradores, ventanas de food truck, recepciones de hotel y eventos",
+                "Usa los textos para WhatsApp y redes sociales para explicar que pueden escanear, elegir idioma y ordenar directo",
+                "Mantén activo un solo codigo QR porque el enlace publico estable sigue funcionando despues de editar el menu"
+            ]
+        },
+        {
+            "id": "multilingual-kiosk-ready",
+            "title": "Prepara tu agente multilingue",
+            "description": "Posiciona tu agente como una opcion de pedidos multilingue para visitantes internacionales.",
+            "category": "Idiomas",
+            "steps": [
+                "Agrega los idiomas que probablemente usen los visitantes y turistas de tu ciudad",
+                "Usa posters QR y letreros de mesa con textos claros como Escanea para ordenar en tu idioma",
+                "Mantén menus impresos disponibles y usa OrdenAI como complemento multilingue mas rapido",
+                "Activa modo kiosco para iPads, mostradores, bares, food trucks o pantallas dentro del local",
+                "Prueba el recorrido del cliente en telefono y tablet antes de horarios con mucha demanda",
+                "Asegurate de configurar WhatsApp u otra ruta de confirmacion para que el equipo vea los pedidos rapido"
+            ]
+        },
+        {
+            "id": "getting-started",
+            "title": "Comenzando con OrdenAI",
+            "description": "Aprende los conceptos básicos para configurar tu restaurante en OrdenAI",
+            "category": "Primeros Pasos",
+            "steps": [
+                "Regístrate para obtener una cuenta y verifica tu correo electrónico",
+                "Completa el perfil de tu restaurante en Configuración",
+                "Sube tu logo y establece los colores de tu marca",
+                "Agrega tu información de contacto y ubicación",
+                "Configura tu horario de atención"
+            ]
+        },
+        {
+            "id": "add-products",
+            "title": "Agregar Productos a tu Menú",
+            "description": "Aprende cómo agregar y gestionar productos en tu menú",
+            "category": "Productos",
+            "steps": [
+                "Navega a la página de Productos desde la barra lateral",
+                "Haz clic en el botón 'Crear Producto'",
+                "Ingresa el nombre, precio y descripción del producto",
+                "Selecciona o crea una categoría",
+                "Agrega una URL de imagen (opcional)",
+                "Establece el producto como disponible o no disponible",
+                "Haz clic en 'Guardar' para agregar el producto"
+            ]
+        },
+        {
+            "id": "manage-categories",
+            "title": "Gestionar Categorías",
+            "description": "Organiza tu menú con categorías",
+            "category": "Productos",
+            "steps": [
+                "Ve a la página de Categorías",
+                "Haz clic en 'Crear Categoría' para crear una nueva",
+                "Ingresa un nombre y descripción",
+                "Elige un color e ícono para identificación visual",
+                "Establece el orden de visualización",
+                "Guarda tu categoría",
+                "Edita o elimina categorías según sea necesario"
+            ]
+        },
+        {
+            "id": "inventory-tracking",
+            "title": "Gestión de Inventario",
+            "description": "Rastrea niveles de stock y recibe alertas de stock bajo",
+            "category": "Inventario",
+            "steps": [
+                "Navega a la página de Inventario",
+                "Activa el seguimiento de inventario para cada producto",
+                "Establece la cantidad inicial de stock",
+                "Define un umbral de stock bajo para alertas",
+                "Usa los botones +/- para ajustar niveles de stock rápidamente",
+                "Monitorea productos con stock bajo desde el panel",
+                "Actualiza los niveles de stock al recibir nuevo inventario"
+            ]
+        },
+        {
+            "id": "create-orders",
+            "title": "Crear Pedidos Manualmente",
+            "description": "Crea pedidos directamente desde el panel de control",
+            "category": "Pedidos",
+            "steps": [
+                "Ve a la página Crear Pedido",
+                "Busca productos disponibles o busca elementos específicos",
+                "Haz clic en productos para agregarlos al carrito",
+                "Ajusta cantidades usando los botones +/-",
+                "Ingresa el nombre y teléfono del cliente",
+                "Selecciona tipo de pedido (Para comer aquí, Domicilio o Para llevar)",
+                "Si es domicilio, agrega la dirección de entrega",
+                "Elige el método de pago",
+                "Agrega notas especiales",
+                "Haz clic en 'Crear Pedido' para enviar"
+            ]
+        },
+        {
+            "id": "manage-orders",
+            "title": "Gestionar Pedidos",
+            "description": "Ver y actualizar el estado de los pedidos",
+            "category": "Pedidos",
+            "steps": [
+                "Navega a la página de Pedidos",
+                "Ver todos los pedidos ordenados por fecha de creación",
+                "Filtra pedidos por estado (Pendiente, Confirmado, Preparando, etc.)",
+                "Haz clic en un pedido para ver los detalles",
+                "Actualiza el estado del pedido haciendo clic en los botones de estado",
+                "Los pedidos se actualizan en tiempo real en todos los dispositivos",
+                "Envía confirmaciones por WhatsApp si está configurado"
+            ]
+        },
+        {
+            "id": "ai-menu-generation",
+            "title": "Usar Generación de Menú con IA",
+            "description": "Genera elementos del menú usando tecnología de IA",
+            "category": "Funciones de IA",
+            "steps": [
+                "Ve a la página Generar con IA",
+                "Ingresa una descripción de tu restaurante y elementos de menú deseados",
+                "Por ejemplo: 'Restaurante italiano con 5 pizzas, 3 pastas y 2 postres'",
+                "Haz clic en 'Generar Menú'",
+                "Revisa los elementos generados por IA",
+                "Edita los elementos según sea necesario antes de importar",
+                "Haz clic en 'Importar' para agregar los elementos a tu menú"
+            ]
+        },
+        {
+            "id": "chatbot-setup",
+            "title": "Configurar tu Chatbot",
+            "description": "Configura tu chatbot de pedidos para clientes",
+            "category": "Chatbot",
+            "steps": [
+                "Navega a la página de Chatbot",
+                "Configura la información de tu restaurante",
+                "Establece un mensaje de bienvenida para clientes",
+                "Activa/desactiva tipos de pedido (Para comer aquí, Domicilio, Para llevar)",
+                "Configura métodos de pago (Efectivo, PayPal, Mercado Pago)",
+                "Configura la integración de WhatsApp para confirmaciones",
+                "Personaliza los colores del chatbot para que coincidan con tu marca",
+                "Prueba el chatbot usando la vista previa",
+                "Despliega tu chatbot cuando esté listo"
+            ]
+        },
+        {
+            "id": "website-training",
+            "title": "Entrenar Chatbot con tu Sitio Web",
+            "description": "Extrae información automáticamente de tu sitio web",
+            "category": "Chatbot",
+            "steps": [
+                "Ve a la pestaña 'Entrenar con Sitio Web' en el Chatbot",
+                "Ingresa la URL de tu sitio web del restaurante",
+                "Haz clic en 'Analizar Sitio'",
+                "Espera mientras el sistema extrae información",
+                "Revisa los productos, precios y datos del restaurante extraídos",
+                "Los datos se guardan automáticamente en tu configuración del agente AI",
+                "El chatbot ahora puede responder preguntas sobre tu negocio"
+            ]
+        },
+        {
+            "id": "upload-menu",
+            "title": "Carga Masiva de Elementos del Menú",
+            "description": "Importa productos desde archivos Excel o CSV",
+            "category": "Productos",
+            "steps": [
+                "Prepara tu archivo Excel o CSV con columnas: Nombre, Precio, Categoría, Descripción",
+                "Ve a la página Subir Menú",
+                "Haz clic en 'Elegir Archivo' o arrastra y suelta tu archivo",
+                "Previsualiza los elementos analizados",
+                "Revisa errores o problemas de formato",
+                "Haz clic en 'Importar' para agregar todos los elementos a tu menú",
+                "Los productos se categorizarán automáticamente"
+            ]
+        }
+    ],
+    "faq": [
+        {
+            "question": "Como abren los clientes mi agente de pedidos con IA?",
+            "answer": "Despues de publicar, OrdenAI te da un enlace publico estable y un codigo QR. Los clientes pueden abrirlo desde telefono, tablet, kiosco, redes sociales, WhatsApp, sitio web, poster o letrero de mesa."
+        },
+        {
+            "question": "Puedo usar OrdenAI para pedidos multilingues?",
+            "answer": "Si. OrdenAI esta disenado para ayudar a negocios de comida a atender clientes locales, turistas y visitantes internacionales con pedidos multilingues desde el mismo enlace publico o codigo QR."
+        },
+        {
+            "question": "Que pasa si edito mi menu despues de imprimir el QR?",
+            "answer": "Tu enlace publico estable sigue funcionando. Puedes actualizar productos, idiomas, marca y opciones de pedido desde el panel sin reemplazar el codigo QR."
+        },
+        {
+            "question": "¿OrdenAI es gratis?",
+            "answer": "¡Sí! Estamos ofreciendo acceso completo a todas las funciones de OrdenAI completamente gratis por tiempo limitado."
+        },
+        {
+            "question": "¿Necesito habilidades técnicas para usar OrdenAI?",
+            "answer": "No se requieren habilidades técnicas. Nuestra plataforma está diseñada para ser fácil de usar e intuitiva."
+        },
+        {
+            "question": "¿Puedo personalizar la apariencia del chatbot?",
+            "answer": "Sí, puedes personalizar los colores, logo y mensaje de bienvenida del chatbot para que coincida con tu marca."
+        },
+        {
+            "question": "¿Cómo funciona el seguimiento de inventario?",
+            "answer": "Activa el seguimiento de inventario para cada producto, establece cantidades de stock y umbrales de stock bajo. El sistema te alertará cuando los artículos se estén agotando."
+        },
+        {
+            "question": "¿Los clientes pueden hacer pedidos a través del chatbot?",
+            "answer": "Sí, los clientes pueden explorar tu menú y hacer pedidos directamente a través de la interfaz del chatbot. Los pedidos se confirman por WhatsApp."
+        },
+        {
+            "question": "¿Qué métodos de pago son compatibles?",
+            "answer": "Soportamos efectivo, PayPal y Mercado Pago. Puedes activar o desactivar cada método en la configuración del agente AI."
+        },
+        {
+            "question": "¿Puedo exportar mis pedidos?",
+            "answer": "La funcionalidad de exportación de pedidos estará disponible pronto. Actualmente, puedes ver y gestionar todos los pedidos en tiempo real desde el panel."
+        },
+        {
+            "question": "¿Cómo obtengo soporte?",
+            "answer": "Puedes contactar a nuestro equipo de soporte a través de la información de contacto en la configuración de tu panel."
+        },
+        {
+            "question": "¿Funciona el chatbot en dispositivos móviles?",
+            "answer": "¡Absolutamente! El chatbot está completamente optimizado para iOS y Android, ofreciendo una experiencia perfecta en cualquier dispositivo."
+        },
+        {
+            "question": "¿Puedo entrenar el chatbot con mi sitio web?",
+            "answer": "Sí, puedes ingresar la URL de tu sitio web y el chatbot extraerá automáticamente información del menú, productos, precios y datos del restaurante para mejorar las respuestas."
+        }
+    ]
+}

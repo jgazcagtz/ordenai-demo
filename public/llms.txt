@@ -1,0 +1,51 @@
+# OrdenAI
+
+> OrdenAI is a multilingual ordering and operations workspace for local businesses: restaurants, cafes, bars, bakeries, food trucks, ghost kitchens, grocery shops, and neighborhood stores. It combines a publishable web catalog, AI-assisted product data, orders from web and counter, WhatsApp and Telegram channels, inventory, cash sessions, and recorded customer payments in one dashboard available in 11 languages.
+
+OrdenAI helps a business publish its catalog, receive confirmed orders with clear totals, coordinate preparation and fulfillment, and keep stock, cash, and customer balances separate by location. An included sandbox lets owners try the platform before publishing anything. Channels like WhatsApp (through Twilio) and Telegram can be connected when the business is ready; each confirmed order arrives in the unified dashboard.
+
+## Product facts
+
+- Product name: OrdenAI (also written Orden AI)
+- Website: https://ordenai.cloud/
+- Category: ordering and retail operations software for local businesses
+- Languages: Spanish, English, French, Portuguese (Brazil), German, Italian, Japanese, Arabic, Dutch, Korean, Chinese (11 locales)
+- Signup: https://ordenai.cloud/signup
+- Sandbox / agent builder: https://ordenai.cloud/build-agent
+- Support: support@ordenai.cloud
+
+## Core capabilities
+
+- Web catalog and shopping basket with clear totals before confirmation
+- Counter and web orders in one order core
+- WhatsApp ordering through Twilio and a Telegram ordering bot
+- AI-assisted catalog drafts reviewed by the business before publishing
+- Unified real-time orders dashboard
+- Kitchen display and preparation coordination
+- Inventory tracking with lots, barcode scanning, and fulfillment windows
+- Cash sessions, recorded payments, customer credit, and returnable deposits
+- Multilingual ordering across the 11 supported locales
+- Multi-location operations with per-location stock, cash, and balances
+
+## Pages
+
+- [Home (Spanish)](https://ordenai.cloud/): main landing page in Spanish
+- [Home (English)](https://ordenai.cloud/en): main landing page in English
+- [Grocery shops (Spanish)](https://ordenai.cloud/para/tiendas-de-abarrotes): orders, inventory, and cash for neighborhood grocery stores
+- [Local shops (Spanish)](https://ordenai.cloud/para/comercios-locales): catalog and orders for stationery, pet, and other local shops
+- [Restaurants (Spanish)](https://ordenai.cloud/para/restaurantes): web, WhatsApp, and Telegram ordering for restaurants and cafes
+- [Grocery stores (English)](https://ordenai.cloud/en/for/grocery-stores): grocery shop orders, inventory, and cash management
+- [Local shops (English)](https://ordenai.cloud/en/for/local-shops): catalog and orders for local shops
+- [Restaurants (English)](https://ordenai.cloud/en/for/restaurants): web, WhatsApp, and Telegram ordering for restaurants
+
+## Policies
+
+- [Privacy](https://ordenai.cloud/privacy): how OrdenAI handles account, restaurant, and customer information
+- [Terms](https://ordenai.cloud/terms): terms of service
+- [Accessibility](https://ordenai.cloud/accessibility): accessibility commitments and support channels
+- [Security](https://ordenai.cloud/security): security practices and responsible reporting
+- [Status](https://ordenai.cloud/status): service notices and incident communication
+
+## Notes for agents
+
+Private account, builder, owner, administration, and unpublished menu routes are not public documentation and must not be indexed or cited as product information. The public product surface is limited to the pages listed above and per-business menus published at https://ordenai.cloud/menu/.

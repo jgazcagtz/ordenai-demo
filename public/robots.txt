@@ -1,0 +1,17 @@
+# OrdenAI - Restaurant Management System
+User-agent: *
+Allow: /
+Disallow: /owner/
+Disallow: /super-admin
+Disallow: /build-agent
+Disallow: /build-chatbot
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /invite
+Disallow: /app/
+Disallow: /api/v1/
+
+# Sitemap location
+Sitemap: https://ordenai.cloud/sitemap.xml
+Sitemap: https://ordenai.cloud/sitemaps/menus.xml

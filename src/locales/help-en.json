@@ -1,0 +1,284 @@
+{
+    "tutorials": [
+        {
+            "id": "ordenai-launch-overview",
+            "title": "What OrdenAI Does for Your Business",
+            "description": "Understand how an AI ordering agent helps restaurants, cafes, bars, bakeries, food trucks, ghost kitchens, and kiosks take orders from a public link or QR code.",
+            "category": "Launch",
+            "steps": [
+                "OrdenAI turns your menu into a public AI ordering experience customers can open on a phone, tablet, kiosk, or large display",
+                "Customers can browse the menu, ask questions, add items to a cart, and send an order without needing technical help",
+                "The agent can work alongside printed menus, table tents, window signs, counter displays, or staff recommendations",
+                "Owners can update the menu and agent settings from the dashboard without rebuilding a website",
+                "During tourist-heavy seasons, multilingual support helps visitors order in a language they understand"
+            ]
+        },
+        {
+            "id": "create-agent-launch",
+            "title": "Create and Publish Your Ordering Agent",
+            "description": "Follow the launch checklist from setup to public sharing.",
+            "category": "Launch",
+            "steps": [
+                "Open Build Agent or Agent Settings from the owner dashboard",
+                "Confirm your restaurant name, welcome message, order types, payment options, and WhatsApp settings",
+                "Add at least one available product so customers can place a real order",
+                "Choose your default language, extra customer languages, currency, and kiosk mode settings",
+                "Use the preview device controls to test phone, tablet, iPad, kiosk, and desktop layouts",
+                "Click Publish when the agent is ready",
+                "Use the generated public link and QR code as your canonical customer ordering experience"
+            ]
+        },
+        {
+            "id": "language-setup",
+            "title": "Serve Customers in Multiple Languages",
+            "description": "Choose languages for local customers, tourists, and foreign visitors.",
+            "category": "Languages",
+            "steps": [
+                "Open Agent Settings and find the Language and launch options section",
+                "Set the default language customers should see first",
+                "Enable the languages your customers commonly use, such as Spanish, English, French, Portuguese, German, Italian, Japanese, Arabic, Dutch, Korean, or Chinese",
+                "Turn on auto-detect if you want the agent to match the customer's browser language when possible",
+                "Use localized product names and descriptions when you have translated menu copy",
+                "If a product does not have translated text, OrdenAI safely shows the original menu text instead",
+                "Test the public agent with the language switcher before sharing the QR code"
+            ]
+        },
+        {
+            "id": "share-link-qr",
+            "title": "Share Your Public Link and QR Code",
+            "description": "Use the share kit to reach customers online and in your physical location.",
+            "category": "Sharing",
+            "steps": [
+                "Publish the agent to create a stable public menu link",
+                "Copy the public link and add it to Instagram, Google Business Profile, WhatsApp, your website, and digital receipts",
+                "Download the QR code as PNG or SVG for posters, table tents, window decals, menus, and counter signs",
+                "Print the built-in poster when you need a fast in-store option",
+                "Place QR codes where customers naturally decide what to order: entrances, tables, counters, food truck windows, hotel lobbies, and event booths",
+                "Use the WhatsApp and social snippets to explain that customers can scan, choose a language, and order directly",
+                "Keep one QR code active because your stable public link continues working after menu edits"
+            ]
+        },
+        {
+            "id": "multilingual-kiosk-ready",
+            "title": "Prepare Your Multilingual Agent",
+            "description": "Position your agent as a multilingual ordering option for international visitors.",
+            "category": "Languages",
+            "steps": [
+                "Add the languages most likely to match local visitors and tourists in your city",
+                "Use QR posters and table tents with clear copy such as Scan to order in your language",
+                "Keep printed menus available while using OrdenAI as a faster multilingual ordering companion",
+                "Enable kiosk mode for iPads, counters, bars, food trucks, or on-site screens",
+                "Test the customer journey on a phone and tablet before busy service periods",
+                "Make sure WhatsApp or your preferred confirmation path is configured so staff can see incoming orders quickly"
+            ]
+        },
+        {
+            "id": "getting-started",
+            "title": "Getting Started with OrdenAI",
+            "description": "Learn the basics of setting up your restaurant on OrdenAI",
+            "category": "Getting Started",
+            "steps": [
+                "Sign up for an account and verify your email",
+                "Complete your restaurant profile in Settings",
+                "Upload your logo and set your brand colors",
+                "Add your contact information and location",
+                "Configure your business hours"
+            ]
+        },
+        {
+            "id": "add-products",
+            "title": "Adding Products to Your Menu",
+            "description": "Learn how to add and manage products in your restaurant menu",
+            "category": "Products",
+            "steps": [
+                "Navigate to the Products page from the sidebar",
+                "Click the 'Create Product' button",
+                "Enter product name, price, and description",
+                "Select or create a category",
+                "Add an image URL (optional)",
+                "Set the product as available or unavailable",
+                "Click 'Save' to add the product"
+            ]
+        },
+        {
+            "id": "manage-categories",
+            "title": "Managing Categories",
+            "description": "Organize your menu with categories",
+            "category": "Products",
+            "steps": [
+                "Go to the Categories page",
+                "Click 'Create Category' to create a new category",
+                "Enter a name and description",
+                "Choose a color and icon for visual identification",
+                "Set the display order",
+                "Save your category",
+                "Edit or delete categories as needed"
+            ]
+        },
+        {
+            "id": "inventory-tracking",
+            "title": "Inventory Management",
+            "description": "Track stock levels and get low stock alerts",
+            "category": "Inventory",
+            "steps": [
+                "Navigate to the Inventory page",
+                "Enable inventory tracking for each product",
+                "Set the initial stock quantity",
+                "Set a low stock threshold for alerts",
+                "Use the +/- buttons to adjust stock levels quickly",
+                "Monitor low stock and out-of-stock items from the dashboard",
+                "Update stock levels as you receive new inventory"
+            ]
+        },
+        {
+            "id": "create-orders",
+            "title": "Creating Manual Orders",
+            "description": "Create orders directly from the dashboard",
+            "category": "Orders",
+            "steps": [
+                "Go to Create Order page",
+                "Browse available products or search for specific items",
+                "Click on products to add them to the cart",
+                "Adjust quantities using the +/- buttons",
+                "Enter customer name and phone number",
+                "Select order type (Dine-in, Delivery, or Pickup)",
+                "If delivery, add the delivery address",
+                "Choose payment method",
+                "Add any special notes",
+                "Click 'Create Order' to submit"
+            ]
+        },
+        {
+            "id": "manage-orders",
+            "title": "Managing Orders",
+            "description": "View and update order status",
+            "category": "Orders",
+            "steps": [
+                "Navigate to the Orders page",
+                "View all orders sorted by creation date",
+                "Filter orders by status (Pending, Confirmed, Preparing, etc.)",
+                "Click on an order to view details",
+                "Update order status by clicking the status buttons",
+                "Orders update in real-time across all devices",
+                "Send WhatsApp confirmations if configured"
+            ]
+        },
+        {
+            "id": "ai-menu-generation",
+            "title": "Using AI Menu Generation",
+            "description": "Generate menu items using AI technology",
+            "category": "AI Features",
+            "steps": [
+                "Go to the AI Generate page",
+                "Enter a description of your restaurant and desired menu items",
+                "For example: 'Italian restaurant with 5 pizzas, 3 pastas, and 2 desserts'",
+                "Click 'Generate Menu'",
+                "Review the AI-generated items",
+                "Edit items as needed before importing",
+                "Click 'Import' to add items to your menu"
+            ]
+        },
+        {
+            "id": "chatbot-setup",
+            "title": "Setting Up Your Chatbot",
+            "description": "Configure your ordering chatbot for customers",
+            "category": "Chatbot",
+            "steps": [
+                "Navigate to the Chatbot page",
+                "Configure your restaurant information",
+                "Set a welcome message for customers",
+                "Enable/disable order types (Dine-in, Delivery, Pickup)",
+                "Configure payment methods (Cash, PayPal, Mercado Pago)",
+                "Set up WhatsApp integration for order confirmations",
+                "Customize chatbot colors to match your brand",
+                "Test the chatbot using the preview",
+                "Deploy your chatbot when ready"
+            ]
+        },
+        {
+            "id": "website-training",
+            "title": "Train Chatbot with Your Website",
+            "description": "Automatically extract information from your website",
+            "category": "Chatbot",
+            "steps": [
+                "Go to the 'Train with Website' tab in Chatbot",
+                "Enter your restaurant website URL",
+                "Click 'Analyze Site'",
+                "Wait while the system extracts information",
+                "Review the extracted products, prices, and restaurant data",
+                "Data is automatically saved to your chatbot configuration",
+                "Chatbot can now answer questions about your business"
+            ]
+        },
+        {
+            "id": "upload-menu",
+            "title": "Bulk Upload Menu Items",
+            "description": "Import products from Excel or CSV files",
+            "category": "Products",
+            "steps": [
+                "Prepare your Excel or CSV file with columns: Name, Price, Category, Description",
+                "Go to the Upload Menu page",
+                "Click 'Choose File' or drag and drop your file",
+                "Preview the parsed items",
+                "Review for any errors or formatting issues",
+                "Click 'Import' to add all items to your menu",
+                "Products will be automatically categorized"
+            ]
+        }
+    ],
+    "faq": [
+        {
+            "question": "How do customers open my AI ordering agent?",
+            "answer": "After you publish, OrdenAI gives you a stable public link and QR code. Customers can open it from their phone, tablet, kiosk, social profile, WhatsApp message, website, poster, or table tent."
+        },
+        {
+            "question": "Can I use OrdenAI for multilingual ordering?",
+            "answer": "Yes. OrdenAI is designed to help food businesses serve local customers, tourists, and international visitors with multilingual ordering from the same public link or QR code."
+        },
+        {
+            "question": "What happens if I edit my menu after printing the QR code?",
+            "answer": "Your stable public link keeps working. You can update products, language settings, branding, and order options from the dashboard without replacing the QR code."
+        },
+        {
+            "question": "Is OrdenAI free to use?",
+            "answer": "Yes! We are offering full access to all OrdenAI features completely free for a limited time."
+        },
+        {
+            "question": "Do I need technical skills to use OrdenAI?",
+            "answer": "No technical skills are required. Our platform is designed to be user-friendly and intuitive."
+        },
+        {
+            "question": "Can I customize the chatbot appearance?",
+            "answer": "Yes, you can customize the chatbot colors, logo, and welcome message to match your brand."
+        },
+        {
+            "question": "How does inventory tracking work?",
+            "answer": "Enable inventory tracking for each product, set stock quantities and low stock thresholds. The system will alert you when items are running low."
+        },
+        {
+            "question": "Can customers place orders through the chatbot?",
+            "answer": "Yes, customers can browse your menu and place orders directly through the chatbot interface. Orders are confirmed via WhatsApp."
+        },
+        {
+            "question": "What payment methods are supported?",
+            "answer": "We support cash, PayPal, and Mercado Pago. You can enable or disable each method in your chatbot settings."
+        },
+        {
+            "question": "Can I export my orders?",
+            "answer": "Order export functionality is coming soon. Currently, you can view and manage all orders in real-time from the dashboard."
+        },
+        {
+            "question": "How do I get support?",
+            "answer": "You can reach our support team through the contact information in your dashboard settings."
+        },
+        {
+            "question": "Does the chatbot work on mobile devices?",
+            "answer": "Absolutely! The chatbot is fully optimized for iOS and Android, providing a seamless experience on any device."
+        },
+        {
+            "question": "Can I train the chatbot with my website?",
+            "answer": "Yes, you can input your website URL and the chatbot will automatically extract menu information, products, prices, and restaurant data to improve responses."
+        }
+    ]
+}
+

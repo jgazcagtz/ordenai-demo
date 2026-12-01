@@ -1,0 +1,17 @@
+{
+  "update_id": 10001,
+  "message": {
+    "message_id": 77,
+    "chat": {
+      "id": 99887766,
+      "type": "private"
+    },
+    "from": {
+      "id": 99887766,
+      "is_bot": false,
+      "first_name": "Customer",
+      "username": "customer_demo"
+    },
+    "text": "quiero una hamburguesa"
+  }
+}

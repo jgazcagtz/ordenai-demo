@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">OrdenAI logo</title>
+  <desc id="desc">Orange OrdenAI mark for restaurant ordering software.</desc>
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <circle cx="256" cy="256" r="172" fill="#f97316"/>
+  <path fill="#fff" d="M178 178h44v156h-44zM290 178h44v156h-44zM196 334h120v44H196z"/>
+  <path fill="#111827" d="M224 134h64v44h-64z"/>
+</svg>

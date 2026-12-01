@@ -1,0 +1,117 @@
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <title>HolaOrden™ - Modern Food Ordering Experience</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern food ordering experience with AI-powered chatbot assistance">
+    <meta name="keywords" content="food delivery, online ordering, chatbot, restaurant, mexico">
+    <meta name="author" content="HolaOrden">
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Meta Tags for Modern Web -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HolaOrden">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://holaorden.com/">
+    <meta property="og:title" content="HolaOrden™ - Modern Food Ordering">
+    <meta property="og:description" content="Experience the future of food ordering with our AI-powered chatbot">
+    <meta property="og:image" content="https://ordenai.cloud/og-image.svg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://holaorden.com/">
+    <meta property="twitter:title" content="HolaOrden™ - Modern Food Ordering">
+    <meta property="twitter:description" content="Experience the future of food ordering with our AI-powered chatbot">
+    <meta property="twitter:image" content="https://ordenai.cloud/og-image.svg">
+    
+    <meta name="google-site-verification" content="TfYp_LyD_qligVlnAlM5EGg0imEkcpTQFTnk2yafreo" />
+</head>
+<body>
+
+    <header role="banner">
+        <h1>HolaOrden™</h1>
+        <!-- Tutorial Button -->
+        <button id="tutorial-btn" aria-label="Abrir tutorial de cómo usar la aplicación" aria-describedby="tutorial-description">¿Cómo funciona?</button>
+        <div id="tutorial-description" class="sr-only">Botón para abrir el tutorial que explica cómo usar la aplicación de pedidos</div>
+    </header>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal" role="dialog" aria-labelledby="tutorial-title" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close" aria-label="Cerrar tutorial">&times;</button>
+            <h2 id="tutorial-title">Zentix - HolaOrden™</h2>
+            
+            <ol>
+                <li>Inicia la conversación con el chatbot.</li>
+                <li>Elige una categoría escribiendo el número correspondiente.</li>
+                <li>Selecciona los productos y cantidades que deseas ordenar.</li>
+                <li>Revisa tu carrito y confirma tu pedido.</li>
+                <li>Proporciona tu dirección de entrega y notas adicionales.</li>
+                <li>Elige tu método de pago: PayPal o Pago contra entrega.</li>
+                <li>Confirma tu pedido vía WhatsApp usando el botón verde.</li>
+                <li>¡Disfruta de tu comida! 🍽️</li>
+            </ol>
+        </div>
+    </div>
+
+    <main role="main">
+        <!-- Chatbot Interface -->
+        <section class="chat-container" aria-labelledby="chat-title">
+            <h2 id="chat-title" class="sr-only">Chat de pedidos</h2>
+            <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-label="Mensajes del chat">
+                <!-- Chat messages will appear here -->
+            </div>
+            <div class="chat-input" role="form" aria-label="Enviar mensaje">
+                <label for="user-input" class="sr-only">Escribe tu mensaje</label>
+                <input type="text" id="user-input" placeholder="Escribe tu mensaje..." aria-label="Campo de texto para escribir mensajes" autocomplete="off" />
+                <button id="send-btn" aria-label="Enviar mensaje">Enviar</button>
+            </div>
+        </section>
+
+        <!-- Cart and Payment -->
+        <aside class="cart-container" id="cart-container" aria-labelledby="cart-title">
+            <h2 id="cart-title">Tu Carrito 🛒</h2>
+            <div id="cart-items" role="list" aria-label="Artículos en el carrito">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div id="cart-total" role="status" aria-live="polite">
+                <!-- Total amount -->
+            </div>
+            <div id="paypal-button-container" role="complementary" aria-label="Opciones de pago">
+                <!-- PayPal button will be generated here -->
+            </div>
+        </aside>
+    </main>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-button" role="complementary">
+        <a href="https://wa.me/525533355687" target="_blank" id="whatsapp-link" aria-label="Confirmar pedido por WhatsApp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" alt="WhatsApp" />
+            Confirmar pedido
+        </a>
+    </div>
+
+    <footer role="contentinfo">
+        MINITIENDA EXPRESS © <span id="current-year"></span>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+<!-- Zentix Chatbot: HolaOrden -->
+<script>
+!function(){var c={"id":"W0hVTt68O36kyV1kyxgf","name":"HolaOrden","language":"es","welcomeMessage":"Hola soy tu Asistente HolaOrden, ¿en qué puedo ayudarte?","primaryColor":"#667eea","position":"bottom-left","apiKey":"zentix_REPLACE_WITH_YOUR_API_KEY","apiUrl":"https://zentixchatbot.vercel.app/api/chatbot-api","collectContacts":true,"showLeadFormButton":true};var p={"w":"bottom:30px;left:30px;","c":"bottom:100px;left:30px;"};var d=document;var s=d.createElement('style');s.textContent='.zt-w{position:fixed;'+p.w+';width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.2);z-index:9999;color:#fff;font-size:12px;transition:all 0.3s}.zt-w:hover{transform:scale(1.1)}.zt-c{position:fixed;'+p.c+';width:350px;max-width:90%;background:#fff;border-radius:10px;box-shadow:0 5px 30px rgba(0,0,0,0.2);z-index:10000;display:none;overflow:hidden}.zt-h{padding:15px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center}.zt-t{display:flex;align-items:center;gap:10px;font-weight:500}.zt-x{cursor:pointer;font-size:18px;transition:all 0.3s}.zt-x:hover{transform:rotate(90deg)}.zt-m{height:300px;overflow-y:auto;padding:20px;background:#f5f7ff}.zt-msg{margin-bottom:15px;display:flex}.zt-msg.u{justify-content:flex-end}.zt-msg.b{justify-content:flex-start}.zt-msg-c{max-width:80%;padding:10px 15px;border-radius:18px;font-size:14px;line-height:1.4}.zt-msg.u .zt-msg-c{color:#fff;border-bottom-right-radius:5px}.zt-msg.b .zt-msg-c{background:#fff;color:#333;border-bottom-left-radius:5px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}.zt-i{display:flex;padding:15px;border-top:1px solid #f1f1f1;background:#fff}.zt-i input{flex:1;padding:10px 15px;border:1px solid #f1f1f1;border-radius:30px;outline:none;font-size:14px}.zt-i button{width:40px;height:40px;border-radius:50%;border:none;margin-left:10px;cursor:pointer;color:#fff}@media(max-width:768px){.zt-c{width:90%;'+p.c.replace('30px','5%')+'}.zt-w{width:50px;height:50px;'+p.w.replace('30px','20px')+'}}';d.head.appendChild(s);var w=d.createElement('div');w.id='zt-widget';w.innerHTML='<div class="zt-w" style="background:'+c.primaryColor+'"><i class="fas fa-robot"></i></div><div class="zt-c"><div class="zt-h" style="background:'+c.primaryColor+'"><div class="zt-t"><i class="fas fa-robot"></i><span>'+c.name+'</span></div><div class="zt-x"><i class="fas fa-times"></i></div></div><div class="zt-m"></div><div class="zt-i"><input type="text" placeholder="Type your message..."><button style="background:'+c.primaryColor+'"><i class="fas fa-paper-plane"></i></button></div></div>';d.body.appendChild(w);if(!d.querySelector('link[href*="font-awesome"]')){var l=d.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';d.head.appendChild(l)}var wb=w.querySelector('.zt-w'),ct=w.querySelector('.zt-c'),xb=w.querySelector('.zt-x'),inp=w.querySelector('.zt-i input'),btn=w.querySelector('.zt-i button'),msg=w.querySelector('.zt-m');var sid=localStorage.getItem('zt_session_'+c.id)||null;function gs(){return'session_'+Math.random().toString(36).substring(2,15)+Date.now().toString(36)}if(!sid)sid=gs();localStorage.setItem('zt_session_'+c.id,sid);function am(t,s){var m=d.createElement('div');m.className='zt-msg '+(s==='user'?'u':'b');var mc=d.createElement('div');mc.className='zt-msg-c';if(s==='user')mc.style.background=c.primaryColor;mc.textContent=t;m.appendChild(mc);msg.appendChild(m);msg.scrollTop=msg.scrollHeight}wb.onclick=function(){ct.style.display='block';if(msg.children.length===0)am(c.welcomeMessage,'bot')};xb.onclick=function(){ct.style.display='none'};function sm(){var m=inp.value.trim();if(!m)return;am(m,'user');inp.value='';var ti=d.createElement('div');ti.className='zt-msg b';ti.innerHTML='<div class="zt-msg-c">Typing...</div>';msg.appendChild(ti);msg.scrollTop=msg.scrollHeight;fetch(c.apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,chatbotId:c.id,apiKey:c.apiKey,sessionId:sid})}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{ti.remove();if(d.sessionId){sid=d.sessionId;localStorage.setItem('zt_session_'+c.id,sid)}am(d.response||'Error','bot')}).catch(e=>{ti.remove();am('Error. Please try again.','bot')})}btn.onclick=sm;inp.onkeypress=function(e){if(e.key==='Enter')sm()}}();
+</script>
+</body>
+</html>

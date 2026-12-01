@@ -1,0 +1,204 @@
+name: Deploy Firebase production policy
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed release commit SHA
+        required: true
+        type: string
+      confirmation:
+        description: Type DEPLOY_FIREBASE_PRODUCTION
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: firebase-production-policy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.expected_sha }}
+          fetch-depth: 0
+      - name: Confirm immutable protected-main target
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$CONFIRMATION" = "DEPLOY_FIREBASE_PRODUCTION"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git fetch origin main --no-tags
+          test "$(git rev-parse origin/main)" = "$EXPECTED_SHA"
+      - name: Require successful release checks
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          checks="$(gh api \
+            "repos/${GITHUB_REPOSITORY}/commits/${EXPECTED_SHA}/check-runs?per_page=100")"
+          for required in \
+            production-preflight quality secret-scan firebase-rules lighthouse
+          do
+            latest_conclusion="$(jq -r --arg name "$required" \
+              '[.check_runs[] |
+                select(.name == $name and .status == "completed")] |
+                sort_by(.completed_at, .id) |
+                last |
+                .conclusion // ""' <<<"$checks")"
+            test "$latest_conclusion" = "success"
+          done
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --ignore-scripts
+      - name: Re-run reviewed release checks
+        run: npm run check
+      - name: Re-run production dependency gate
+        run: npm audit --omit=dev --audit-level=high
+      - name: Validate production release configuration
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_APPCHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APPCHECK_SITE_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+          FIRESTORE_REGION: ${{ secrets.FIRESTORE_REGION }}
+          ORDENAI_CREDENTIALS_KEY: ${{ secrets.ORDENAI_CREDENTIALS_KEY }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          ORDENAI_DEMO_SESSION_SECRET: ${{ secrets.ORDENAI_DEMO_SESSION_SECRET }}
+          ORDENAI_AUTO_ACTIVATION_ENABLED: 'true'
+          ORDENAI_PUBLIC_URL: ${{ vars.ORDENAI_PUBLIC_URL }}
+          ORDENAI_PUBLIC_ORIGIN: ${{ vars.ORDENAI_PUBLIC_ORIGIN }}
+          ORDENAI_ALLOWED_ORIGINS: ${{ vars.ORDENAI_ALLOWED_ORIGINS }}
+          ORDENAI_REQUIRE_APP_CHECK: 'true'
+          ORDENAI_REQUIRE_PRIVILEGED_MFA: 'true'
+          REQUIRE_TWILIO_SIGNATURE: 'true'
+          ORDENAI_ALLOW_LEGACY_CHANNEL_ORDERS: 'false'
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          SENTRY_TRACES_SAMPLE_RATE: ${{ vars.SENTRY_TRACES_SAMPLE_RATE }}
+          VITE_SENTRY_TRACES_SAMPLE_RATE: ${{ vars.VITE_SENTRY_TRACES_SAMPLE_RATE }}
+          VITE_APP_RELEASE: ${{ inputs.expected_sha }}
+          ORDENAI_AI_PRIMARY: ${{ vars.ORDENAI_AI_PRIMARY }}
+          ORDENAI_AI_FALLBACK: ${{ vars.ORDENAI_AI_FALLBACK }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          VERCEL_ENV: production
+        run: npm run release:validate
+      - name: Re-run Firebase authorization matrix
+        run: >-
+          node node_modules/firebase-tools/lib/bin/firebase.js emulators:exec
+          --project demo-ordenai-rules
+          --only firestore,storage
+          "node --test --test-concurrency=1 tests/firebase-rules.emulator.test.mjs tests/retail-transactions.emulator.test.mjs"
+      - name: Materialize short-lived Firebase Admin credential
+        shell: bash
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+        run: >-
+          node -e "const fs = require('node:fs');
+          const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT || '').trim();
+          const credential = raw ? JSON.parse(raw) : {
+          type: 'service_account',
+          project_id: process.env.FIREBASE_PROJECT_ID,
+          client_email: process.env.FIREBASE_CLIENT_EMAIL,
+          private_key: String(process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\\\n/g, '\n')
+          };
+          if (!credential.project_id || !credential.client_email || !credential.private_key)
+          throw new Error('Firebase Admin credential is incomplete');
+          fs.writeFileSync(
+          process.env.RUNNER_TEMP + '/ordenai-firebase-admin.json',
+          JSON.stringify(credential),
+          { mode: 0o600 })"
+      - name: Ensure Firebase App Check API is enabled
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/ordenai-firebase-admin.json
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+        run: |
+          node <<'NODE'
+          const { GoogleAuth } = require('google-auth-library');
+
+          const projectId = String(process.env.VITE_FIREBASE_PROJECT_ID || '').trim();
+          if (!projectId) throw new Error('VITE_FIREBASE_PROJECT_ID is required');
+
+          const sleep = (milliseconds) => new Promise((resolve) => {
+            setTimeout(resolve, milliseconds);
+          });
+
+          (async () => {
+            const auth = new GoogleAuth({
+              scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+            });
+            const client = await auth.getClient();
+            const serviceName = 'firebaseappcheck.googleapis.com';
+            const serviceUrl = `https://serviceusage.googleapis.com/v1/projects/${projectId}/services/${serviceName}`;
+            let service = (await client.request({ url: serviceUrl })).data;
+
+            if (service.state !== 'ENABLED') {
+              let operation = (await client.request({
+                method: 'POST',
+                url: `${serviceUrl}:enable`,
+              })).data;
+
+              for (let attempt = 0; operation.name && !operation.done && attempt < 30; attempt += 1) {
+                await sleep(2_000);
+                operation = (await client.request({
+                  url: `https://serviceusage.googleapis.com/v1/${operation.name}`,
+                })).data;
+              }
+              if (operation.name && !operation.done) {
+                throw new Error('Timed out enabling Firebase App Check API');
+              }
+
+              service = (await client.request({ url: serviceUrl })).data;
+            }
+
+            if (service.state !== 'ENABLED') {
+              throw new Error(`Firebase App Check API state is ${service.state || 'unknown'}`);
+            }
+            console.log(`Firebase App Check API is enabled for ${projectId}`);
+          })().catch((error) => {
+            console.error(error instanceof Error ? error.message : String(error));
+            process.exit(1);
+          });
+          NODE
+      - name: Deploy reviewed rules and indexes
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/ordenai-firebase-admin.json
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+        run: >-
+          node node_modules/firebase-tools/lib/bin/firebase.js deploy
+          --non-interactive
+          --project "$VITE_FIREBASE_PROJECT_ID"
+          --only firestore:rules,firestore:indexes,storage
+      - name: Remove short-lived Firebase Admin credential
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/ordenai-firebase-admin.json"

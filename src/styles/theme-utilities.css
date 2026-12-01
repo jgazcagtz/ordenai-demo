@@ -1,0 +1,541 @@
+/* Theme-Aware Utility Classes for Tailwind Integration */
+
+/* ---------- LANGUAGE SWITCHER (theme-aware, self-contained) ---------- */
+/* Scoped styles that beat global input/select rules via higher specificity.
+   Uses CSS variables so it recolors instantly when .light/.dark toggles. */
+.language-switcher-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.625rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease, color 0.25s ease;
+  color: var(--text-primary);
+  position: relative;
+  min-height: var(--control-min-size);
+}
+
+.language-switcher-root:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.language-switcher-root:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+}
+
+.language-switcher-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.language-switcher-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  pointer-events: none;
+  margin-inline-start: -0.125rem;
+}
+
+/* Highest-specificity override of global `input, select, textarea` rule in index.css */
+.language-switcher-root .language-switcher-select,
+.language-switcher-root select.language-switcher-select {
+  all: unset;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 0.125rem !important;
+  margin: 0 !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  cursor: pointer;
+  line-height: 1.2;
+  min-width: 0;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+
+.language-switcher-root .language-switcher-select:focus,
+.language-switcher-root .language-switcher-select:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Native dropdown options must readable in both themes */
+.language-switcher-root .language-switcher-select option {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .language-switcher-root {
+    padding: 0.5rem 0.75rem;
+    min-height: var(--control-min-size);
+  }
+  .language-switcher-root .language-switcher-select {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---------- A11Y: SKIP LINK ---------- */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.625rem 1rem;
+  clip-path: none;
+  overflow: visible;
+  white-space: normal;
+  z-index: 100;
+  background: #f97316;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  outline: 2px solid #fdba74;
+  outline-offset: 2px;
+  text-decoration: none;
+}
+
+/* ---------- AI / INDIGO ACCENT UTILITIES ---------- */
+.bg-ai {
+  background-color: var(--ai-color);
+  color: white;
+}
+
+.bg-ai-soft {
+  background-color: var(--ai-light);
+  color: var(--ai-color);
+}
+
+.text-ai {
+  color: var(--ai-color);
+}
+
+.border-ai {
+  border-color: var(--ai-color);
+}
+
+.ring-ai {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.gradient-ai {
+  background: var(--ai-gradient);
+  color: white;
+}
+
+.glow-ai {
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.4);
+}
+
+/* ---------- EMERALD ACCENT UTILITIES ---------- */
+.bg-success-themed {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.bg-success-soft {
+  background-color: var(--success-light);
+  color: var(--success-color);
+}
+
+.text-success-themed {
+  color: var(--success-color);
+}
+
+.border-success-themed {
+  border-color: var(--success-color);
+}
+
+.gradient-success {
+  background: var(--emerald-gradient);
+  color: white;
+}
+
+.glow-success {
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.4);
+}
+
+/* ---------- ACCENT (ORANGE) GLOW ---------- */
+.glow-accent {
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.4);
+}
+
+.gradient-brand {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+/* ---------- MESH GRADIENT BACKGROUND (hero / onboarding) ---------- */
+.bg-mesh {
+  background: var(--mesh-gradient);
+}
+
+/* ---------- CARD BACKGROUND THEMED ---------- */
+.bg-card-themed {
+  background-color: var(--card-bg);
+}
+
+/* Dark mode overrides for common Tailwind classes */
+:root.dark .bg-white {
+  background-color: var(--card-bg) !important;
+}
+
+:root.dark .text-slate-900 {
+  color: var(--text-primary) !important;
+}
+
+:root.dark .text-slate-800 {
+  color: var(--text-primary) !important;
+}
+
+:root.dark .text-slate-700 {
+  color: var(--text-secondary) !important;
+}
+
+:root.dark .text-slate-600 {
+  color: var(--text-secondary) !important;
+}
+
+:root.dark .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+:root.dark .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+:root.dark .text-gray-900,
+:root.dark .text-gray-800,
+:root.dark .text-gray-700 {
+  color: var(--text-primary) !important;
+}
+
+:root.dark .text-gray-600,
+:root.dark .text-gray-500 {
+  color: var(--text-secondary) !important;
+}
+
+:root.dark .border-slate-200,
+:root.dark .border-slate-300 {
+  border-color: var(--border-color) !important;
+}
+
+:root.dark .border-gray-200,
+:root.dark .border-gray-300 {
+  border-color: var(--border-color) !important;
+}
+
+/* Form inputs in dark mode */
+:root.dark input,
+:root.dark select,
+:root.dark textarea {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root.dark input::placeholder,
+:root.dark textarea::placeholder {
+  color: var(--text-muted);
+}
+
+:root.dark input:focus,
+:root.dark select:focus,
+:root.dark textarea:focus {
+  background-color: var(--bg-secondary);
+  border-color: var(--accent-color);
+}
+
+/* Specific overrides for common patterns */
+:root.dark .bg-slate-50,
+:root.dark .bg-slate-100 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+:root.dark .bg-gray-50,
+:root.dark .bg-gray-100 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+:root.dark .hover\:bg-slate-100:hover,
+:root.dark .hover\:bg-gray-100:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+:root.dark .hover\:bg-gray-50:hover,
+:root.dark .hover\:bg-slate-50:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Shadow overrides for dark mode */
+:root.dark .shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+:root.dark .shadow,
+:root.dark .shadow-md {
+  box-shadow: var(--shadow-md) !important;
+}
+
+:root.dark .shadow-lg {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+:root.dark .shadow-xl {
+  box-shadow: var(--shadow-xl) !important;
+}
+
+/* Ring colors in dark mode */
+:root.dark .focus\:ring-orange-500:focus,
+:root.dark .focus\:ring-purple-500:focus {
+  --tw-ring-color: var(--accent-color);
+}
+
+:root.dark .focus\:ring-2:focus {
+  --tw-ring-opacity: 0.5;
+}
+
+/* Modal and overlay backgrounds */
+:root.dark .bg-white\/90 {
+  background-color: rgba(19, 27, 46, 0.9) !important;
+}
+
+:root.dark .bg-white\/95 {
+  background-color: rgba(19, 27, 46, 0.95) !important;
+}
+
+/* Divider colors */
+:root.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+:root.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-color) !important;
+}
+
+/* Backdrop blur containers */
+:root.dark .bg-white\/20 {
+  background-color: rgba(30, 41, 59, 0.3) !important;
+}
+
+:root.dark .bg-white\/30 {
+  background-color: rgba(30, 41, 59, 0.4) !important;
+}
+
+/* Hover state improvements */
+:root.dark .hover\:bg-white\/30:hover {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+/* Table styling in dark mode */
+:root.dark table {
+  background-color: var(--card-bg);
+}
+
+:root.dark thead {
+  background-color: var(--bg-tertiary);
+}
+
+:root.dark tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Code blocks */
+:root.dark pre,
+:root.dark code {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Disabled states */
+:root.dark button:disabled,
+:root.dark input:disabled,
+:root.dark select:disabled,
+:root.dark textarea:disabled {
+  opacity: 0.5;
+  background-color: var(--bg-secondary);
+  color: var(--text-disabled);
+}
+
+/* Selection */
+:root.dark ::selection {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* Scrollbar for dark mode */
+:root.dark ::-webkit-scrollbar-track {
+  background-color: var(--bg-secondary);
+}
+
+:root.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--accent-color);
+  border-color: var(--bg-secondary);
+}
+
+/* Gradient text compatibility — ONLY for elements that explicitly use text-transparent */
+:root.dark .bg-gradient-to-r.text-transparent {
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Protect white text on gradient buttons in both themes */
+.text-white,
+button.text-white,
+a.text-white {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ensure gradient buttons keep their visible background */
+button.bg-gradient-to-r,
+a.bg-gradient-to-r,
+.bg-gradient-to-r:not(.text-transparent) {
+  background-clip: padding-box;
+  -webkit-background-clip: padding-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Link colors */
+:root.dark a {
+  color: var(--accent-color);
+}
+
+:root.dark a:hover {
+  color: var(--accent-hover);
+}
+
+/* Alert/notification backgrounds */
+:root.dark .bg-red-50 {
+  background-color: var(--error-light) !important;
+}
+
+:root.dark .bg-green-50 {
+  background-color: var(--success-light) !important;
+}
+
+:root.dark .bg-yellow-50 {
+  background-color: var(--warning-light) !important;
+}
+
+:root.dark .bg-blue-50 {
+  background-color: var(--info-light) !important;
+}
+
+/* Text colors for alerts */
+:root.dark .text-red-600,
+:root.dark .text-red-700 {
+  color: var(--error-color) !important;
+}
+
+:root.dark .text-green-600,
+:root.dark .text-green-700 {
+  color: var(--success-color) !important;
+}
+
+:root.dark .text-yellow-600,
+:root.dark .text-yellow-700 {
+  color: var(--warning-color) !important;
+}
+
+:root.dark .text-blue-600,
+:root.dark .text-blue-700 {
+  color: var(--info-color) !important;
+}
+
+/* Placeholder text */
+:root.dark .placeholder\:text-slate-400::placeholder,
+:root.dark .placeholder\:text-gray-400::placeholder {
+  color: var(--text-muted);
+}
+
+/* Ring focus states */
+:root.dark .focus\:ring-offset-2:focus {
+  --tw-ring-offset-color: var(--bg-primary);
+}
+
+/* Dropdown menus */
+:root.dark select option {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Select chevron arrow — lighter in dark mode */
+:root.dark select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' d='M1 1l5 5 5-5'/%3e%3csvg%3e") !important;
+}
+
+/* SVG icons — only dim generic inline icons, not explicitly colored ones */
+:root.dark svg:not([class*="text-"]):not([style*="color"]):not(button svg):not(a svg) {
+  color: var(--text-secondary);
+}
+
+/* Ensure proper contrast on hover states */
+:root.dark .hover\:bg-orange-50:hover {
+  background-color: rgba(251, 146, 60, 0.1) !important;
+}
+
+/* Print mode stays light */
+@media print {
+  :root.dark * {
+    background-color: white !important;
+    color: black !important;
+    border-color: #ccc !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root.dark {
+    --text-primary: #ffffff;
+    --text-secondary: #e0e0e0;
+    --border-color: #606060;
+  }
+}
+
+/* Enhanced focus indicators for accessibility */
+:root.dark *:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+:root.dark button:not(:disabled):active {
+  filter: brightness(0.9);
+}
+
+[dir="rtl"] .language-switcher-root {
+  direction: rtl;
+}
+
+[dir="rtl"] .language-switcher-chevron {
+  transform: scaleX(-1);
+}
+

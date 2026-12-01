@@ -1,0 +1,152 @@
+{
+    "tutorials": [
+        {
+            "id": "getting-started",
+            "title": "Começando com a OrdenAI",
+            "description": "Aprenda os conceitos básicos para configurar o seu restaurante",
+            "category": "Primeiros Passos",
+            "steps": [
+                "Cadastre-se e verifique o seu email",
+                "Complete o perfil local na aba de Configurações",
+                "Faça o upload do logo e defina as cores da sua marca",
+                "Adicione as informações de contato e localização",
+                "Configure os horários de operação"
+            ]
+        },
+        {
+            "id": "add-products",
+            "title": "Adicionar Produtos ao Menu",
+            "description": "Veja como montar seu cardápio de vendas",
+            "category": "Produtos",
+            "steps": [
+                "Navegue para a aba Produtos",
+                "Clique no botão 'Novo Produto'",
+                "Informe o nome, preço e texto de vendas",
+                "Selecione ou adicione a categoria",
+                "Forneça a URL de uma foto atrativa (opcional)",
+                "Deixe-o visível no status de Disponibilidade",
+                "Pressione Salvar."
+            ]
+        },
+        {
+            "id": "manage-categories",
+            "title": "Gerenciar Categorias",
+            "description": "Tática para menus muito longos e densos",
+            "category": "Produtos",
+            "steps": [
+                "Visite Categorias",
+                "Aperte as predefinições ou escolha Nova Categoria",
+                "Escolha o título. Ex: Sobremesas",
+                "Atribua uma cor ao card para melhor identificação visual do Chatbot",
+                "Diga em que lado vai aparecer (topo, rodapé)",
+                "Guarde com segurança o seu trabalho",
+                "Faça blocos de exclusão em massa sempre que quiser"
+            ]
+        },
+        {
+            "id": "inventory-tracking",
+            "title": "Gerência e Rastreamento de Base de Estoques",
+            "description": "Avisos prévios antes de se esgotarem produtos na geladeira",
+            "category": "Inventário",
+            "steps": [
+                "Vá em Inventário",
+                "Force o check 'Rastrear' na checkbox para tudo que for perigoso acabar",
+                "Dê a cota atual e manual de limite de corte de caixa (threshold)",
+                "O assistente desativará pedidos deste tipo se estourar"
+            ]
+        },
+        {
+            "id": "create-orders",
+            "title": "Registrar na Via Manual",
+            "description": "O botão para colocar os pedidos que chegaram pelo telefone.",
+            "category": "Pedidos",
+            "steps": [
+                "Basta ir no botão da barraca verde e vermelha",
+                "Busque por 'Salada'",
+                "Adicionar ao carrinho da via local",
+                "Inserir quem vai receber o pedido / motoboy",
+                "Mandar bala na cozinha."
+            ]
+        },
+        {
+            "id": "manage-orders",
+            "title": "Kanban Integrado de Vendas",
+            "description": "Do preparo a fase do Entregador",
+            "category": "Pedidos",
+            "steps": [
+                "Abra o portal Pedidos e veja eles vivos caindo na sua fila",
+                "Dica: Aceite para o WhatsApp do cliente gritar que começou o assado",
+                "Troque para Feito/Ready assim que o cheiro for excelente. Pronto."
+            ]
+        },
+        {
+            "id": "ai-menu-generation",
+            "title": "Consultoria e Assistência Generativa (IA)",
+            "description": "Pense grande em menus inteiros pra negócios do zero.",
+            "category": "Funcionalidades IA",
+            "steps": [
+                "Vá ao Gerador",
+                "Use a fala popular e diga 'Gere um cardápio italiano mas tudo é sem lactose'",
+                "Contemple a mágica ocorrer.",
+                "Revise se quiser.",
+                "Aprove e a loja subirá live em instantes."
+            ]
+        },
+        {
+            "id": "chatbot-setup",
+            "title": "O Atendente Digital Ideal",
+            "description": "Trocando personalidade",
+            "category": "Chatbot",
+            "steps": [
+                "Entre em Settings de Chat",
+                "Dê o perfil ou manual sobre o seu restaurante para a IA internalizar",
+                "Peça pra usar emojis, fechar carrinhos via PayPal e Pix, ou se comportar mais sério.",
+                "Treine contra o ambiente Real usando o Webview interno Local."
+            ]
+        },
+        {
+            "id": "website-training",
+            "title": "Treinar Chatbot Lendo Sites",
+            "description": "Se você migrou, puxe os dados via URL scraper.",
+            "category": "Chatbot",
+            "steps": [
+                "Cole seu url se você tinha um Delivery Direto antigo",
+                "Peça pro Spider/Crawler sugar",
+                "Aguarde o modelo mapear a base em banco NOSQL"
+            ]
+        },
+        {
+            "id": "upload-menu",
+            "title": "Injetar Estoque Pela Planilha (Excel/CSV)",
+            "description": "Planilhas densas resolvendo inventários globais.",
+            "category": "Produtos",
+            "steps": [
+                "Monte uma lista estrita (Nome, Custo R$, Tag e Desc) sem quebrar campos",
+                "Suba, mapeamos pra você",
+                "Revise as fotos no olho, e confirme o bloco"
+            ]
+        }
+    ],
+    "faq": [
+        {
+            "question": "A OrdenAI me onera custos escondidos?",
+            "answer": "Não. Este build beta global tá destravado com uso de token I/O free por enquanto."
+        },
+        {
+            "question": "O AI Manager responde bobeira fora da pauta?",
+            "answer": "Implementamos blindagens semânticas Top Notch agora, garantindo menos delírios informacionais. Mas atenção com o treinamento."
+        },
+        {
+            "question": "Como configuro a chave de repasse da venda?",
+            "answer": "Via WhatsApp pra arranjos físicos diretos de chaves. As opções online integram nativas."
+        },
+        {
+            "question": "Tem aplicativo iOS Android nativo listado?",
+            "answer": "A versão baseada em React (Vite) gera PWA robustíssimo (App clip). A usabilidade é identica e pesa muito menos no seu bolso."
+        },
+        {
+            "question": "Se faltar energia na pizzaria?",
+            "answer": "Mande o Bot dar Hold no atendimento e set availability off direto no celular de contingência 4G."
+        }
+    ]
+}

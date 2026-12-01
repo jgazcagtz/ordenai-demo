@@ -1,0 +1,568 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isPlatformAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('platformAdmin', false) == true;
+    }
+
+    function hasOrganizationMembership(orgId) {
+      return isAuthenticated()
+        && orgId is string
+        && exists(/databases/$(database)/documents/organizations/$(orgId))
+        && get(/databases/$(database)/documents/organizations/$(orgId)).data.status != 'suspended'
+        && exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function hasOrganizationRole(orgId, roles) {
+      return hasOrganizationMembership(orgId)
+        && get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.role in roles;
+    }
+
+    function hasLocationAccess(orgId, locationId) {
+      return hasOrganizationMembership(orgId)
+        && (
+          get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.role in ['org_owner', 'org_admin']
+          || get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.locationIds.hasAny([locationId, '*'])
+        );
+    }
+
+    function hasLocationRole(orgId, locationId, roles) {
+      return hasLocationAccess(orgId, locationId)
+        && get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.role in roles;
+    }
+
+    function hasLocationDocumentAccess(locationId) {
+      return isAuthenticated()
+        && locationId is string
+        && exists(/databases/$(database)/documents/locations/$(locationId))
+        && hasLocationAccess(
+          get(/databases/$(database)/documents/locations/$(locationId)).data.orgId,
+          locationId
+        );
+    }
+
+    function hasLocationDocumentRole(locationId, roles) {
+      return hasLocationDocumentAccess(locationId)
+        && hasLocationRole(
+          get(/databases/$(database)/documents/locations/$(locationId)).data.orgId,
+          locationId,
+          roles
+        );
+    }
+
+    function hasNoEnterpriseScope(data) {
+      return !data.keys().hasAny(['orgId', 'locationId']);
+    }
+
+    function hasConsistentEnterpriseScope(data) {
+      return data.keys().hasAll(['restaurantId', 'orgId', 'locationId'])
+        && data.restaurantId is string
+        && data.orgId is string
+        && data.locationId is string
+        && data.restaurantId == data.locationId
+        && exists(/databases/$(database)/documents/locations/$(data.locationId))
+        && get(/databases/$(database)/documents/locations/$(data.locationId)).data.orgId == data.orgId;
+    }
+
+    function canAccessScopedData(data, roles) {
+      return (
+          hasNoEnterpriseScope(data)
+          && data.restaurantId is string
+          && hasLocationDocumentRole(data.restaurantId, roles)
+        )
+        || (
+          hasConsistentEnterpriseScope(data)
+          && hasLocationRole(data.orgId, data.locationId, roles)
+        );
+    }
+
+    function canReadLegacyScopedResource() {
+      return isAuthenticated()
+        && (
+          (
+            hasNoEnterpriseScope(resource.data)
+            && resource.data.restaurantId is string
+            && hasLocationDocumentAccess(resource.data.restaurantId)
+          )
+          || (
+            hasConsistentEnterpriseScope(resource.data)
+            && hasLocationAccess(resource.data.orgId, resource.data.locationId)
+          )
+        );
+    }
+
+    function canCreateLegacyScopedResource(roles) {
+      return isAuthenticated()
+        && canAccessScopedData(request.resource.data, roles);
+    }
+
+    function canUpdateLegacyScopedResource(roles) {
+      return isAuthenticated()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'restaurantId',
+          'orgId',
+          'locationId'
+        ])
+        && canAccessScopedData(resource.data, roles)
+        && canAccessScopedData(request.resource.data, roles);
+    }
+
+    function canReadOperationalResource(roles) {
+      return isPlatformAdmin()
+        || (
+          resource.data.keys().hasAll(['orgId', 'locationId'])
+          && resource.data.orgId is string
+          && resource.data.locationId is string
+          && hasLocationRole(
+            resource.data.orgId,
+            resource.data.locationId,
+            roles
+          )
+        )
+        || (
+          hasNoEnterpriseScope(resource.data)
+          &&
+          resource.data.restaurantId is string
+          && hasLocationDocumentRole(resource.data.restaurantId, roles)
+        );
+    }
+
+    function canReadPublishedCatalog(slug, orgId, locationId) {
+      return orgId is string
+        && locationId is string
+        && exists(
+          /databases/$(database)/documents/organizations/$(orgId)
+        )
+        && get(
+          /databases/$(database)/documents/organizations/$(orgId)
+        ).data.status == 'active'
+        && exists(
+          /databases/$(database)/documents/locations/$(locationId)
+        )
+        && get(
+          /databases/$(database)/documents/locations/$(locationId)
+        ).data.orgId == orgId
+        && get(
+          /databases/$(database)/documents/locations/$(locationId)
+        ).data.publishState == 'published'
+        && get(
+          /databases/$(database)/documents/locations/$(locationId)
+        ).data.slug == slug;
+    }
+
+    // Legacy restaurant-scoped data. The path itself is the tenant boundary.
+    match /restaurants/{restaurantId}/products/{productId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager']
+      );
+    }
+
+    match /restaurants/{restaurantId}/categories/{categoryId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager']
+      );
+    }
+
+    match /restaurants/{restaurantId}/orders/{orderId} {
+      allow read: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager', 'cashier', 'server']
+      );
+      allow write: if false;
+    }
+
+    match /restaurants/{restaurantId}/settings/{documentId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager']
+      );
+    }
+
+    match /restaurants/{restaurantId}/inventory/{documentId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager', 'kitchen']
+      );
+    }
+
+    match /restaurants/{restaurantId}/expenses/{documentId} {
+      allow read: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager', 'analyst']
+      );
+      allow write: if false;
+    }
+
+    // Organization/location tenancy is server-managed. Membership records are
+    // the authorization source; clients cannot grant themselves access.
+    match /organizations/{orgId} {
+      allow read: if isPlatformAdmin() || hasOrganizationMembership(orgId);
+      allow write: if false;
+
+      match /members/{userId} {
+        allow read: if isPlatformAdmin()
+          || (isAuthenticated() && request.auth.uid == userId)
+          || hasOrganizationRole(orgId, ['org_owner', 'org_admin']);
+        allow write: if false;
+      }
+
+      match /invitations/{invitationId} {
+        allow read, write: if false;
+      }
+
+      match /settings/{settingId} {
+        allow read, write: if false;
+      }
+
+      match /deletionRequests/{requestId} {
+        allow read, write: if false;
+      }
+
+      match /catalogItems/{itemId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /locations/{locationId} {
+      allow read: if isPlatformAdmin()
+        || (
+          resource.data.orgId is string
+          && hasLocationAccess(resource.data.orgId, locationId)
+        );
+      allow write: if false;
+
+      match /catalogOverrides/{itemId} {
+        allow read, write: if false;
+      }
+
+      match /catalogRevisions/{revisionId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Only this explicitly sanitized projection is anonymous-readable.
+    match /publicCatalogs/{slug} {
+      allow read: if resource.data.published == true
+        && canReadPublishedCatalog(
+          slug,
+          resource.data.orgId,
+          resource.data.locationId
+        );
+      allow write: if false;
+    }
+
+    // Operational records are written only through authenticated/versioned
+    // server APIs so idempotency, audit, inventory, and notification effects
+    // cannot be bypassed.
+    match /orders/{orderId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager', 'cashier', 'server'
+      ]);
+      allow write: if false;
+    }
+
+    match /reservations/{reservationId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager', 'cashier', 'server'
+      ]);
+      allow write: if false;
+    }
+
+    match /customers/{customerId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager'
+      ]);
+      allow write: if false;
+    }
+
+    match /customerIdentities/{identityId} {
+      allow read, write: if false;
+    }
+
+    match /customerAliases/{aliasId} {
+      allow read, write: if false;
+    }
+
+    match /crmIdempotency/{receiptId} {
+      allow read, write: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager', 'cashier', 'server'
+      ]);
+      allow write: if false;
+    }
+
+    match /orderEvents/{eventId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager'
+      ]);
+      allow write: if false;
+    }
+
+    match /inventoryLedger/{entryId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager', 'kitchen'
+      ]);
+      allow write: if false;
+    }
+
+    match /dailyReportAggregates/{aggregateId} {
+      allow read, write: if false;
+    }
+
+    // Financial records and service contacts are API-only. Operators cannot
+    // bypass role checks, idempotency, cash-session locking, or return valuation.
+    match /retailLedger/{id} { allow read, write: if false; }
+    match /retailOperationReceipts/{id} { allow read, write: if false; }
+    match /retailCashRegisters/{id} { allow read, write: if false; }
+    match /retailCashSessions/{id} { allow read, write: if false; }
+    match /retailOrderAccounts/{id} { allow read, write: if false; }
+    match /retailCreditAccounts/{id} { allow read, write: if false; }
+    match /retailDeposits/{id} { allow read, write: if false; }
+    match /retailServiceRequests/{id} { allow read, write: if false; }
+    match /orderAmendments/{id} { allow read, write: if false; }
+    match /orderAmendmentReceipts/{id} { allow read, write: if false; }
+
+    match /systemState/{stateId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryIngredients/{ingredientId} {
+      allow read, write: if false;
+    }
+
+    match /inventorySuppliers/{supplierId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryStocks/{stockId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryRecipes/{recipeId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryReceivings/{receivingId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryTransfers/{transferId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryPurchaseOrders/{purchaseOrderId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryStockCounts/{countId} {
+      allow read, write: if false;
+    }
+
+    match /inventoryIdempotency/{operationId} {
+      allow read, write: if false;
+    }
+
+    match /kitchenStations/{stationId} {
+      allow read, write: if false;
+    }
+
+    match /kdsMutationReceipts/{receiptId} {
+      allow read, write: if false;
+    }
+
+    match /kdsEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /orderIdempotency/{key} {
+      allow read, write: if false;
+    }
+
+    match /notificationOutbox/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /reservationOutbox/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /outboxReplayReceipts/{receiptId} {
+      allow read, write: if false;
+    }
+
+    match /auditEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /apiRateLimits/{key} {
+      allow read, write: if false;
+    }
+
+    match /aiConcurrencyLeases/{key} {
+      allow read, write: if false;
+    }
+
+    match /aiDemoSessions/{sessionId} {
+      allow read, write: if false;
+    }
+
+    match /demoImportReceipts/{receiptId} {
+      allow read, write: if false;
+    }
+
+    match /privacyRetentionJobs/{jobId} {
+      allow read, write: if false;
+    }
+
+    match /privacyRetentionCron/{stateId} {
+      allow read, write: if false;
+    }
+
+    // Raw channel credentials, verification hashes and webhook receipts are
+    // server-only. Owners inspect sanitized metadata through versioned APIs.
+    match /channelIntegrations/{integrationId} {
+      allow read, write: if false;
+    }
+
+    match /channelConversations/{conversationId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager'
+      ]);
+      allow write: if false;
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() && (
+            get(/databases/$(database)/documents/channelConversations/$(conversationId)).data.orgId is string
+            && get(/databases/$(database)/documents/channelConversations/$(conversationId)).data.locationId is string
+            && hasLocationRole(
+              get(/databases/$(database)/documents/channelConversations/$(conversationId)).data.orgId,
+              get(/databases/$(database)/documents/channelConversations/$(conversationId)).data.locationId,
+              ['org_owner', 'org_admin', 'location_manager']
+            )
+        );
+        allow write: if false;
+      }
+    }
+
+    match /channelWebhookEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Private owner configuration. Public diners receive publicCatalogs only.
+    match /restaurantProfiles/{restaurantId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager']
+      );
+    }
+
+    match /chatbotConfigs/{restaurantId} {
+      allow read, write: if hasLocationDocumentRole(
+        restaurantId,
+        ['org_owner', 'org_admin', 'location_manager']
+      );
+    }
+
+    match /telegramConfigs/{restaurantId} {
+      allow read, write: if false;
+    }
+
+    // A new self-service account creates only a non-authoritative onboarding
+    // profile. Roles and memberships are server-managed and are never accepted
+    // from the browser.
+    match /users/{userId} {
+      allow read: if isPlatformAdmin()
+        || (isAuthenticated() && request.auth.uid == userId);
+      allow create: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          'uid', 'email', 'displayName', 'accountType', 'onboardingStatus',
+          'requiresEmailVerification', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'accountType', 'onboardingStatus',
+          'pilotStatus',
+          'requiresEmailVerification', 'photoURL', 'phone', 'locale',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accountType == 'business'
+        && request.resource.data.onboardingStatus == 'email_pending'
+        && request.resource.data.requiresEmailVerification == true;
+      allow update: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'phone', 'locale', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Legacy catalog reads remain available during migration. Base catalog
+    // products are mutated only by the audited server API. Categories still
+    // have legacy clients, but only organization owners/admins may mutate them.
+    match /categories/{categoryId} {
+      allow read: if canReadLegacyScopedResource();
+      allow create: if canCreateLegacyScopedResource(
+        ['org_owner', 'org_admin']
+      );
+      allow update: if canUpdateLegacyScopedResource(
+        ['org_owner', 'org_admin']
+      );
+      allow delete: if canReadLegacyScopedResource()
+        && hasLocationDocumentRole(
+          resource.data.restaurantId,
+          ['org_owner', 'org_admin']
+        );
+    }
+
+    match /products/{productId} {
+      allow read: if canReadLegacyScopedResource();
+      allow create, update, delete: if false;
+    }
+
+    match /tables/{tableId} {
+      allow read: if canReadLegacyScopedResource();
+      allow create: if canCreateLegacyScopedResource(
+        ['org_owner', 'org_admin', 'location_manager', 'cashier', 'server']
+      );
+      allow update: if canUpdateLegacyScopedResource(
+        ['org_owner', 'org_admin', 'location_manager', 'cashier', 'server']
+      );
+      allow delete: if canReadLegacyScopedResource()
+        && hasLocationDocumentRole(
+          resource.data.restaurantId,
+          ['org_owner', 'org_admin', 'location_manager']
+        );
+    }
+
+    match /expenses/{expenseId} {
+      allow read: if canReadOperationalResource([
+        'org_owner', 'org_admin', 'location_manager', 'analyst'
+      ]);
+      allow create, update, delete: if false;
+    }
+
+    // Lead PII is created and accessed only through server-admin endpoints.
+    // Browser clients cannot forge, enumerate, update, or delete submissions.
+    match /leads/{leadId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

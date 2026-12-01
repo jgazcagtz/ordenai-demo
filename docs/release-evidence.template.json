@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplete",
+  "releaseId": "REPLACE_WITH_RELEASE_ID",
+  "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+  "environment": "production",
+  "observationTimezone": "REPLACE_WITH_IANA_TIMEZONE",
+  "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+  "owners": {
+    "releaseOwner": "REPLACE_WITH_OWNER_ID",
+    "incidentCommander": "REPLACE_WITH_OWNER_ID",
+    "dataOwner": "REPLACE_WITH_OWNER_ID",
+    "securityOwner": "REPLACE_WITH_OWNER_ID"
+  },
+  "backupRestore": {
+    "sourceProjectId": "REPLACE_WITH_SOURCE_PROJECT_ID",
+    "restoreProjectId": "REPLACE_WITH_ISOLATED_RESTORE_PROJECT_ID",
+    "isolatedRestoreProject": null,
+    "productionDestination": null,
+    "rulesCommitSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+    "backup": {
+      "operationId": "REPLACE_WITH_EXPORT_OPERATION_ID",
+      "operationType": "export",
+      "status": "REPLACE_WITH_PROVIDER_STATUS",
+      "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      }
+    },
+    "restore": {
+      "operationId": "REPLACE_WITH_IMPORT_OPERATION_ID",
+      "operationType": "import",
+      "status": "REPLACE_WITH_PROVIDER_STATUS",
+      "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      }
+    },
+    "checksums": [
+      {
+        "canaryKind": "legacy",
+        "sourceCount": null,
+        "restoredCount": null,
+        "sourceChecksum": "REPLACE_WITH_SOURCE_SHA256",
+        "restoredChecksum": "REPLACE_WITH_RESTORED_SHA256",
+        "verifiedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+        "artifact": {
+          "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+          "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+          "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+          "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+        }
+      },
+      {
+        "canaryKind": "new",
+        "sourceCount": null,
+        "restoredCount": null,
+        "sourceChecksum": "REPLACE_WITH_SOURCE_SHA256",
+        "restoredChecksum": "REPLACE_WITH_RESTORED_SHA256",
+        "verifiedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+        "artifact": {
+          "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+          "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+          "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+          "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+        }
+      }
+    ]
+  },
+  "canaries": [
+    {
+      "kind": "legacy",
+      "organizationId": "REPLACE_WITH_LEGACY_ORGANIZATION_ID",
+      "locationId": "REPLACE_WITH_LEGACY_LOCATION_ID",
+      "reconciliation": {
+        "passed": null,
+        "truncated": null,
+        "countParity": null,
+        "checksumParity": null,
+        "currencyTotalsParity": null,
+        "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+        "artifact": {
+          "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+          "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+          "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+          "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+        }
+      },
+      "syntheticOrders": [
+        {
+          "channel": "web",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "dashboard",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "whatsapp",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "telegram",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "new",
+      "organizationId": "REPLACE_WITH_NEW_ORGANIZATION_ID",
+      "locationId": "REPLACE_WITH_NEW_LOCATION_ID",
+      "reconciliation": {
+        "passed": null,
+        "truncated": null,
+        "countParity": null,
+        "checksumParity": null,
+        "currencyTotalsParity": null,
+        "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+        "artifact": {
+          "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+          "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+          "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+          "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+        }
+      },
+      "syntheticOrders": [
+        {
+          "channel": "web",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "dashboard",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "whatsapp",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        },
+        {
+          "channel": "telegram",
+          "orderId": "REPLACE_WITH_ORDER_ID",
+          "idempotencyKey": "REPLACE_WITH_IDEMPOTENCY_KEY",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null,
+          "paymentLinkOpenedTreatedAsConfirmed": null,
+          "normalizedRecordChecksum": "REPLACE_WITH_SHA256",
+          "effects": {
+            "orderCount": null,
+            "auditEventCount": null,
+            "crmIncrementCount": null,
+            "outboxEventCount": null,
+            "inventoryDebitLedgerEntries": null,
+            "inventoryCompensationLedgerEntries": null
+          },
+          "completedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+          "artifact": {
+            "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+            "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+            "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+            "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+          }
+        }
+      ]
+    }
+  ],
+  "operationalBaseline": {
+    "observedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+    "health": {
+      "healthOk": null,
+      "readinessOk": null,
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      }
+    },
+    "queues": {
+      "unexplainedDeadLetterCount": null,
+      "staleLeaseCount": null,
+      "oldestPendingSeconds": null,
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      }
+    },
+    "authorization": {
+      "crossTenantSuccessCount": null,
+      "crossLocationSuccessCount": null,
+      "unexpectedAuthorizationErrorCount": null,
+      "unexplainedVerificationErrorCount": null,
+      "mfaBypassCount": null,
+      "deniedIsolationProbeCount": null,
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      }
+    }
+  },
+  "dailyObservations": [
+    {
+      "observationDate": "REPLACE_WITH_LOCAL_DATE",
+      "observedAt": "REPLACE_WITH_UTC_TIMESTAMP",
+      "health": {
+        "healthyThroughoutWindow": null,
+        "readyThroughoutWindow": null
+      },
+      "authorization": {
+        "crossTenantSuccessCount": null,
+        "crossLocationSuccessCount": null,
+        "unexpectedAuthorizationErrorCount": null
+      },
+      "authentication": {
+        "unexplainedVerificationErrorCount": null,
+        "mfaBypassCount": null
+      },
+      "orders": {
+        "duplicateOrderCount": null,
+        "divergentChannelRecordCount": null
+      },
+      "crm": {
+        "duplicateIdentityCount": null
+      },
+      "outbox": {
+        "unexplainedDeadLetterCount": null,
+        "staleLeaseCount": null,
+        "oldestPendingSeconds": null
+      },
+      "dailyReports": {
+        "priorAndCurrentRefreshed": null,
+        "currenciesSeparated": null
+      },
+      "cleanup": {
+        "expiredBacklogBounded": null,
+        "unexpiredRecordRemovedCount": null
+      },
+      "reconciliation": {
+        "legacyPassed": null,
+        "newPassed": null
+      },
+      "monitoring": {
+        "unresolvedHighSeverityRegressionCount": null
+      },
+      "support": {
+        "unresolvedDataLossPrivacyOrderingIncidentCount": null
+      },
+      "syntheticCanaries": [
+        {
+          "kind": "legacy",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null
+        },
+        {
+          "kind": "new",
+          "createPassed": null,
+          "statusPassed": null,
+          "cancelPassed": null
+        }
+      ],
+      "artifact": {
+        "candidateSha": "REPLACE_WITH_FULL_CANDIDATE_SHA",
+        "artifactUri": "REPLACE_WITH_RETAINED_ARTIFACT_URI",
+        "sha256": "REPLACE_WITH_ARTIFACT_SHA256",
+        "recordedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+      },
+      "signedBy": "REPLACE_WITH_RELEASE_OWNER_ID",
+      "signedAt": "REPLACE_WITH_UTC_TIMESTAMP"
+    }
+  ]
+}

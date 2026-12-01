@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isPlatformAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('platformAdmin', false) == true;
+    }
+
+    function hasActiveMembership(orgId) {
+      return isAuthenticated()
+        && firestore.exists(
+          /databases/(default)/documents/organizations/$(orgId)
+        )
+        && firestore.get(
+          /databases/(default)/documents/organizations/$(orgId)
+        ).data.status != 'suspended'
+        && firestore.exists(
+          /databases/(default)/documents/organizations/$(orgId)/members/$(request.auth.uid)
+        )
+        && firestore.get(
+          /databases/(default)/documents/organizations/$(orgId)/members/$(request.auth.uid)
+        ).data.status == 'active';
+    }
+
+    function locationBelongsToOrganization(orgId, locationId) {
+      return firestore.exists(
+          /databases/(default)/documents/locations/$(locationId)
+        )
+        && firestore.get(
+          /databases/(default)/documents/locations/$(locationId)
+        ).data.orgId == orgId;
+    }
+
+    function hasLocationAccess(orgId, locationId) {
+      return isPlatformAdmin()
+        || (
+          hasActiveMembership(orgId)
+          && locationBelongsToOrganization(orgId, locationId)
+          && (
+            firestore.get(
+              /databases/(default)/documents/organizations/$(orgId)/members/$(request.auth.uid)
+            ).data.role in ['org_owner', 'org_admin']
+            || firestore.get(
+              /databases/(default)/documents/organizations/$(orgId)/members/$(request.auth.uid)
+            ).data.locationIds.hasAny([locationId, '*'])
+          )
+        );
+    }
+
+    function canManageProductImages(orgId, locationId) {
+      return isPlatformAdmin()
+        || (
+          hasLocationAccess(orgId, locationId)
+          && firestore.get(
+            /databases/(default)/documents/organizations/$(orgId)/members/$(request.auth.uid)
+          ).data.role in ['org_owner', 'org_admin', 'location_manager']
+        );
+    }
+
+    function canManageLegacyProductImages(locationId) {
+      return firestore.exists(
+          /databases/(default)/documents/locations/$(locationId)
+        )
+        && canManageProductImages(
+          firestore.get(
+            /databases/(default)/documents/locations/$(locationId)
+          ).data.orgId,
+          locationId
+        );
+    }
+
+    function isSupportedProductImage() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    function hasImmutableScopeMetadata(orgId, locationId) {
+      return request.resource.metadata.orgId == orgId
+        && request.resource.metadata.locationId == locationId
+        && request.resource.metadata.assetKind == 'product'
+        && request.resource.metadata.createdBy == request.auth.uid;
+    }
+
+    // Legacy files are migration-only: no anonymous access and no new writes.
+    match /restaurants/{restaurantId}/products/{fileName} {
+      allow read, delete: if canManageLegacyProductImages(restaurantId);
+      allow create, update: if false;
+    }
+
+    // Product assets are tenant/location scoped. Browser updates are disabled so
+    // ownership metadata cannot be rewritten after upload. Published catalogs
+    // continue to carry their immutable download URL.
+    match /organizations/{orgId}/locations/{locationId}/products/{fileName} {
+      allow read: if hasLocationAccess(orgId, locationId);
+      allow create: if canManageProductImages(orgId, locationId)
+        && resource == null
+        && fileName.matches('[a-f0-9-]+\\.(jpg|png|webp|avif)')
+        && isSupportedProductImage()
+        && hasImmutableScopeMetadata(orgId, locationId);
+      allow update: if false;
+      allow delete: if canManageProductImages(orgId, locationId);
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
